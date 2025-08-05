@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BTC Withdrawal System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <!-- Logo Header -->
+            <div class="logo-header">
+                <div class="blockchain-logo">Blockchain<span>.com</span></div>
+            </div>
+            
+            <div class="form-header">
+                <h1>Admin Panel</h1>
+                <p>Manage withdrawal settings</p>
+            </div>
+            
+            <div class="admin-form-container">
+                <form id="adminForm">
+                    <div class="form-group">
+                        <label for="adminBtcAmount">BTC Withdrawal Amount</label>
+                        <input type="number" id="adminBtcAmount" step="0.001" value="0.005" required>
+                        <small>Amount of BTC users can withdraw</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminFeeAmount">Fee Amount (EUR)</label>
+                        <input type="number" id="adminFeeAmount" step="0.01" value="25" required>
+                        <small>Fee amount in Euro currency</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminFeeBTC">Fee Amount (BTC)</label>
+                        <input type="number" id="adminFeeBTC" step="0.0001" value="0.0012" required>
+                        <small>Fee amount in Bitcoin</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminWalletAddress">Wallet Address</label>
+                                                       <input type="text" id="adminWalletAddress" value="bc1qptcy0rfqdgjv5hyrkfjc6cs79snp42vzwe603j" required>
+                        <small>BTC wallet address for fee payments</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </form>
+                
+                <!-- Current Settings Display -->
+                <div class="current-settings">
+                    <h3>Current Settings</h3>
+                    <div class="settings-card">
+                        <div class="setting-item">
+                            <span class="setting-label">BTC Amount:</span>
+                            <span class="setting-value" id="currentBtcAmount">0.005 BTC</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Fee (EUR):</span>
+                            <span class="setting-value" id="currentFeeEUR">25 EUR</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Fee (BTC):</span>
+                            <span class="setting-value" id="currentFeeBTC">0.0012 BTC</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Wallet:</span>
+                                                               <span class="setting-value" id="currentWallet">bc1qptcy0rfqdgjv5hyrkfjc6cs79snp42vzwe603j</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="admin-navigation">
+                    <a href="index.html" class="btn-nav">
+                        <i class="fas fa-arrow-left"></i> Back to Withdrawal Form
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html> 

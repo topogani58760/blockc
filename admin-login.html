@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - BTC Withdrawal System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <!-- Logo Header -->
+            <div class="logo-header">
+                <div class="blockchain-logo">Blockchain<span>.com</span></div>
+            </div>
+            
+            <div class="form-header">
+                <h1>Admin Authentication</h1>
+                <p>Secure access to admin panel</p>
+            </div>
+            
+            <div class="admin-form-container">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                        <small>Enter your admin username</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                        <small>Enter your secure password</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="securityKey">Security Key</label>
+                        <input type="password" id="securityKey" name="securityKey" required>
+                        <small>Enter your 2FA security key</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-lock"></i> Authenticate
+                    </button>
+                </form>
+                
+                <!-- Security Notice -->
+                <div class="security-notice">
+                    <div class="security-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="security-content">
+                        <h3>Security Notice</h3>
+                        <p>This admin panel is protected by:</p>
+                        <ul>
+                            <li>256-bit AES encryption</li>
+                            <li>Two-factor authentication</li>
+                            <li>Session-based security</li>
+                            <li>Rate limiting protection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-login.js"></script>
+</body>
+</html> 

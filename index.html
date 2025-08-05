@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC Withdrawal System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Withdrawal Form -->
+    <div class="container">
+        <div class="form-container">
+            <!-- Logo Header -->
+            <div class="logo-header">
+                <div class="blockchain-logo">Blockchain<span>.com</span></div>
+            </div>
+            
+            <div class="form-header">
+                <h1>Withdrawal Request</h1>
+                <p>Complete your BTC withdrawal</p>
+            </div>
+            
+            <form id="withdrawalForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="btcWallet">BTC Wallet Address</label>
+                    <input type="text" id="btcWallet" name="btcWallet" required>
+                </div>
+                
+                <!-- Transaction Card -->
+                <div class="transaction-card">
+                    <div class="transaction-row">
+                        <div class="transaction-item">
+                            <p class="transaction-label">AMOUNT</p>
+                            <p class="transaction-value"><span id="btcAmount">0.005</span> BTC</p>
+                        </div>
+                        <div class="transaction-item">
+                            <p class="transaction-label">STATUS</p>
+                            <div class="status-indicator">
+                                <div class="status-dot"></div>
+                                <p class="status-text">Ready to Process</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="transaction-row">
+                        <div class="transaction-item">
+                            <p class="transaction-label">FEE</p>
+                            <p class="transaction-value"><span id="feeAmount">25</span> EUR</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-withdraw">
+                    Complete Withdrawal Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Popup -->
+    <div id="paymentPopup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2><i class="fas fa-credit-card"></i> Payment Required</h2>
+                <button class="close-btn" onclick="closePaymentPopup()">&times;</button>
+            </div>
+            
+            <div class="payment-details">
+                <p><strong>Fee Amount:</strong> <span id="popupFeeAmount">25</span> EUR</p>
+                <p><strong>BTC Equivalent:</strong> <span id="popupFeeBTC">0.0012</span> BTC</p>
+            </div>
+            
+            <div class="qr-section">
+                <h3>Scan QR Code to Pay Fee</h3>
+                <div class="qr-container">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bc1qptcy0rfqdgjv5hyrkfjc6cs79snp42vzwe603j" alt="Payment QR Code" id="qrCode">
+                </div>
+                <p class="wallet-address">bc1qptcy0rfqdgjv5hyrkfjc6cs79snp42vzwe603j</p>
+            </div>
+            
+            <button class="btn-payment-completed" onclick="proceedToVerification()">
+                <i class="fas fa-check"></i> Payment Completed
+            </button>
+        </div>
+    </div>
+
+    <!-- Transaction Verification -->
+    <div id="verificationPopup" class="popup-overlay">
+        <div class="popup-content verification-content">
+            <div class="popup-header">
+                <h2><i class="fas fa-shield-alt"></i> Transaction Verification</h2>
+            </div>
+            
+            <div class="verification-steps">
+                <div class="step" id="step1">
+                    <div class="step-header">
+                        <span class="step-number">1</span>
+                        <span class="step-title">Blockchain Verification</span>
+                        <div class="step-status">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </div>
+                    <div class="step-details">
+                        <p>Verifying transaction hash: <span class="hash">0x7a8b9c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c2d3e4f5a6b7c8d9e0f1a2b</span></p>
+                    </div>
+                </div>
+                
+                <div class="step" id="step2">
+                    <div class="step-header">
+                        <span class="step-number">2</span>
+                        <span class="step-title">Network Confirmation</span>
+                        <div class="step-status">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </div>
+                    <div class="step-details">
+                        <p>Confirming network status: <span class="hash">0x9c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c2d3e4f5a6b7c8d9e0f1a2b3c4d</span></p>
+                    </div>
+                </div>
+                
+                <div class="step" id="step3">
+                    <div class="step-header">
+                        <span class="step-number">3</span>
+                        <span class="step-title">Payment Processing</span>
+                        <div class="step-status">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </div>
+                    <div class="step-details">
+                        <p>Waiting to receive the payment...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
